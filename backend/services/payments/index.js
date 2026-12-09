@@ -24,7 +24,7 @@ app.use(
 
 
 // app.use("/", router)
-app.use("/api/payment", router);
+app.use("/", router);
 
 app.get("/health", (req, res) => {
   res.json("hello from services/payments");

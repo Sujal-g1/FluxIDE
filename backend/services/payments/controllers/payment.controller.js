@@ -3,7 +3,6 @@ import Payment from "../models/payment.model.js"
 import crypto from "crypto"
 import { addCredits } from "../utils/updateCredits.js"
 
-
  
  const Plans = {
     pro:{

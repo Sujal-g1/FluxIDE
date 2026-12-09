@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -10,29 +9,35 @@ dotenv.config();
 const port = process.env.PORT || 5007;
 const app = express();
 
-app.use(express.json());
-app.use("/", router)
+const localhostRegex = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const allowedOrigins = new Set([
+  "https://jeevanvriksha.vercel.app",
+]);
 
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin) || localhostRegex.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
+    },
+    credentials: true,
+  })
+);
+
+app.use(express.json());
 
 app.use((req, res, next) => {
   console.log("AI SERVICE RECEIVED:", req.method, req.url);
   next();
 });
 
-
-
-app.use(
-  cors({
-    origin: "http://localhost:5173",
-    credentials: true,
-  })
-);
-
 app.get("/health", (req, res) => {
   res.json("hello from services/ai");
 });
 
-
+app.use("/", router);
 
 const startServer = async () => {
   try {
